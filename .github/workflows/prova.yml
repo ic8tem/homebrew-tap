@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, macos-13]
+        os: [macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,8 @@ jobs:
           brew tap ic8tem/tap "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           rm -rf "$(brew --repository)/Library/Taps/ic8tem/homebrew-tap"
           ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/ic8tem/homebrew-tap"
+          # dal 2026 Homebrew usa solo i tap di cui l'utente si fida
+          brew trust --cask ic8tem/tap/ip-trx-ctrl
       - name: Stile
         run: brew style ic8tem/tap
       - name: Audit

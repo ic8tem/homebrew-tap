@@ -9,6 +9,8 @@ Comando a distanza della radio via internet · Remote control of an amateur radi
 [github.com/ic8tem/IP-TRX-CTRL](https://github.com/ic8tem/IP-TRX-CTRL)
 
 ```sh
+brew tap ic8tem/tap
+brew trust --cask ic8tem/tap/ip-trx-ctrl   # Homebrew chiede di fidarsi del tap · Homebrew asks you to trust the tap
 brew install --cask ic8tem/tap/ip-trx-ctrl
 brew install hamlib          # facoltativo: CAT con Hamlib · optional: CAT control via Hamlib
 ```
