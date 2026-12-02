@@ -45,3 +45,24 @@ Si aggiorna con `brew upgrade --cask ya-nec`; il tap segue da solo ogni nuova ve
 🇬🇧 The *YA-NEC* folder goes to Applications (YA-NEC.app with `data` beside it, holding settings and models).
 Not notarized by Apple: on first launch *System Settings › Privacy & Security* › **Open Anyway**.
 Update with `brew upgrade --cask ya-nec`; the tap follows every new release automatically.
+
+## YA-GT
+
+Mappa degli spot di un nominativo (PSKReporter, RBN, DX cluster) con la propagazione VOACAP · Spot map of a callsign
+(PSKReporter, RBN, DX cluster) with VOACAP propagation — [github.com/ic8tem/ya-gt](https://github.com/ic8tem/ya-gt)
+
+```sh
+brew tap ic8tem/tap
+brew trust --cask ic8tem/tap/ya-gt
+brew install --cask ic8tem/tap/ya-gt
+```
+
+Apple Silicon e Intel, macOS 14 Sonoma o successivo · Apple Silicon and Intel, macOS 14 Sonoma or later.
+
+🇮🇹 Si installa la cartella *YA-GT* in Applicazioni (YA-GT.app con accanto `YA-GT.ini` e `Dati`). Non è notarizzato da
+Apple: al primo avvio *Impostazioni di Sistema › Privacy e sicurezza* › **Apri comunque**. YA-GT avvisa quando esce una
+versione nuova; si aggiorna con `brew upgrade --cask ya-gt` e il tap segue da solo ogni nuova versione.
+
+🇬🇧 The *YA-GT* folder goes to Applications (YA-GT.app with `YA-GT.ini` and `Dati` beside it). Not notarized by Apple:
+on first launch *System Settings › Privacy & Security* › **Open Anyway**. YA-GT tells you when a new version is out;
+update with `brew upgrade --cask ya-gt`; the tap follows every new release automatically.
