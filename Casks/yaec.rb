@@ -19,7 +19,13 @@ cask "yaec" do
   auto_updates true
   depends_on cask: "xquartz"
   depends_on formula: "mono"
-  depends_on macos: ">= :big_sur"
+
+  on_arm do
+    depends_on :macos
+  end
+  on_intel do
+    depends_on macos: :big_sur
+  end
 
   app "YAEC.app"
 
