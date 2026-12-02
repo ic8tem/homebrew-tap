@@ -66,3 +66,24 @@ versione nuova; si aggiorna con `brew upgrade --cask ya-gt` e il tap segue da so
 🇬🇧 The *YA-GT* folder goes to Applications (YA-GT.app with `YA-GT.ini` and `Dati` beside it). Not notarized by Apple:
 on first launch *System Settings › Privacy & Security* › **Open Anyway**. YA-GT tells you when a new version is out;
 update with `brew upgrade --cask ya-gt`; the tap follows every new release automatically.
+
+## YAEC
+
+Calcolatore EME: posizione della Luna, perdite, degradazione e Doppler · EME calculator: Moon position, path loss, degradation and Doppler —
+[github.com/ic8tem/YAEC](https://github.com/ic8tem/YAEC)
+
+```sh
+brew tap ic8tem/tap
+brew trust --cask ic8tem/tap/yaec
+brew install --cask ic8tem/tap/yaec
+```
+
+🇮🇹 Installa anche Mono e XQuartz. Se XQuartz è appena stato installato, esci da macOS e rientra prima del primo avvio.
+YAEC si aggiorna da solo; se si ferma all'avvio propone di mandare all'autore un rapporto d'errore.
+In alternativa, senza Homebrew: `curl -fsSL https://raw.githubusercontent.com/ic8tem/YAEC/main/packaging/macos/install.sh | bash`.
+
+🇬🇧 Mono and XQuartz are installed too. If XQuartz was just installed, log out of macOS and back in before the first start.
+YAEC updates itself; if it ever stops at startup it offers to send the author an error report.
+Without Homebrew: `curl -fsSL https://raw.githubusercontent.com/ic8tem/YAEC/main/packaging/macos/install.sh | bash`.
+
+Disinstallazione · Uninstall: `brew uninstall --cask yaec` (`--zap` toglie anche impostazioni e dati · also removes settings and data).

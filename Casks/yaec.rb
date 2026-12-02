@@ -1,0 +1,41 @@
+cask "yaec" do
+  arch arm: "apple-silicon", intel: "intel"
+
+  version "1.9.18"
+  sha256 "0bd41c00aff33e17e1cc51bb87922d25d7fd550605c4288e66c5d1e3b85ea5a0"
+
+  url "https://github.com/ic8tem/YAEC/releases/download/v#{version}/YAEC-#{version}-mac-#{arch}-app.zip"
+  name "YAEC"
+  name "Yet Another EME Calc"
+  desc "Moon position, path loss, degradation and Doppler for EME radio amateurs"
+  homepage "https://github.com/ic8tem/YAEC"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  # il lanciatore di YAEC.app si aggiorna da solo da GitHub (dalla 1.9.18)
+  auto_updates true
+  depends_on cask: "xquartz"
+  depends_on formula: "mono"
+  depends_on macos: ">= :big_sur"
+
+  app "YAEC.app"
+
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/YAEC.app"]
+  end
+
+  zap trash: "~/Library/Application Support/YAEC"
+
+  caveats <<~EOS
+    YAEC runs on Mono and draws its windows through XQuartz (both installed with it).
+    If XQuartz was just installed, log out of macOS and back in before the first start.
+    YAEC updates itself; if it ever stops at startup it offers to send an error report.
+
+    YAEC funziona con Mono e disegna le finestre tramite XQuartz (installati insieme).
+    Se XQuartz è appena stato installato, esci da macOS e rientra prima del primo avvio.
+    YAEC si aggiorna da solo; se si ferma all'avvio propone di inviare un rapporto d'errore.
+  EOS
+end

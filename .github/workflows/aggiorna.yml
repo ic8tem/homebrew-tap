@@ -1,4 +1,4 @@
-# Ogni giorno: se IP-TRX-CTRL, YA-NEC o YA-GT hanno una versione nuova, aggiorna versione e impronte SHA256 del cask.
+# Ogni giorno: se IP-TRX-CTRL, YA-NEC, YA-GT o YAEC hanno una versione nuova, aggiorna versione e impronte SHA256 del cask.
 name: Aggiorna i cask
 
 on:
@@ -84,4 +84,26 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "ya-gt $new"
+          git push
+      - name: YAEC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git pull --ff-only || true
+          tag=$(gh api repos/ic8tem/YAEC/releases/latest --jq .tag_name)
+          new=${tag#v}
+          cur=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/yaec.rb)
+          echo "attuale $cur, ultima $new"
+          [ "$new" = "$cur" ] && exit 0
+          # i due zip per Mac sono uguali: basta l'impronta di uno, controllata con SHA256SUMS.txt della release
+          curl -fsSL -o yaec.zip "https://github.com/ic8tem/YAEC/releases/download/$tag/YAEC-$new-mac-apple-silicon-app.zip"
+          sha=$(sha256sum yaec.zip | cut -d' ' -f1)
+          curl -fsSL "https://github.com/ic8tem/YAEC/releases/download/$tag/SHA256SUMS.txt" | grep -q "^$sha  YAEC-$new-mac-intel-app.zip" \
+            || { echo "gli zip per Mac di YAEC $new non sono uguali: serve un sha256 per architettura"; exit 1; }
+          sed -i -e "s/^  version \".*\"/  version \"$new\"/" -e "s/^  sha256 \"[0-9a-f]*\"/  sha256 \"$sha\"/" Casks/yaec.rb
+          rm -f yaec.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "yaec $new"
           git push
