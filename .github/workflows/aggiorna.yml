@@ -1,0 +1,39 @@
+# Ogni giorno: se IP-TRX-CTRL ha una versione nuova, aggiorna versione e impronte SHA256 del cask.
+name: Aggiorna i cask
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: IP-TRX-CTRL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/ic8tem/IP-TRX-CTRL/releases/latest --jq .tag_name)
+          new=${tag#v}
+          cur=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/ip-trx-ctrl.rb)
+          echo "attuale $cur, ultima $new"
+          [ "$new" = "$cur" ] && exit 0
+          for a in arm64 x64; do
+            curl -fsSL -o "$a.dmg" "https://github.com/ic8tem/IP-TRX-CTRL/releases/download/$tag/IP-TRX-CTRL-$new-osx-$a.dmg"
+          done
+          arm=$(sha256sum arm64.dmg | cut -d' ' -f1)
+          intel=$(sha256sum x64.dmg | cut -d' ' -f1)
+          sed -i -e "s/^  version \".*\"/  version \"$new\"/" \
+                 -e "s/^  sha256 arm:   \"[0-9a-f]*\",/  sha256 arm:   \"$arm\",/" \
+                 -e "s/^         intel: \"[0-9a-f]*\"/         intel: \"$intel\"/" Casks/ip-trx-ctrl.rb
+          rm -f arm64.dmg x64.dmg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "ip-trx-ctrl $new"
+          git push

@@ -1,0 +1,31 @@
+# Controlla il cask (stile e audit) e lo installa davvero su Mac Apple Silicon e Intel.
+name: Prova i cask
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-13]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collega il tap a questa copia
+        run: |
+          brew tap ic8tem/tap "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          rm -rf "$(brew --repository)/Library/Taps/ic8tem/homebrew-tap"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/ic8tem/homebrew-tap"
+      - name: Stile
+        run: brew style ic8tem/tap
+      - name: Audit
+        run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl
+      - name: Installa e disinstalla
+        run: |
+          brew install --cask ic8tem/tap/ip-trx-ctrl
+          test -x "/Applications/IP-TRX-CTRL.app/Contents/MacOS/IP-TRX-CTRL"
+          brew uninstall --cask ip-trx-ctrl
