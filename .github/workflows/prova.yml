@@ -22,14 +22,19 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/ic8tem/homebrew-tap"
           # dal 2026 Homebrew usa solo i tap di cui l'utente si fida
           brew trust --cask ic8tem/tap/ip-trx-ctrl
+          brew trust --cask ic8tem/tap/ya-nec
       # Su Apple Silicon brew style considera ridondante il requisito macOS dei Mac Intel (on_intel),
       # che invece l'audit dei Mac Intel richiede: lo stile vincola solo sui Mac Intel.
       - name: Stile
         run: brew style ic8tem/tap || [ "$(uname -m)" = arm64 ]
       - name: Audit
-        run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl
+        run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl ic8tem/tap/ya-nec
       - name: Installa e disinstalla
         run: |
           brew install --cask ic8tem/tap/ip-trx-ctrl
           test -x "/Applications/IP-TRX-CTRL.app/Contents/MacOS/IP-TRX-CTRL"
           brew uninstall --cask ip-trx-ctrl
+          brew install --cask ic8tem/tap/ya-nec
+          test -x "/Applications/YA-NEC/YA-NEC.app/Contents/MacOS/YA-NEC"
+          test -d "/Applications/YA-NEC/data"
+          brew uninstall --cask ya-nec

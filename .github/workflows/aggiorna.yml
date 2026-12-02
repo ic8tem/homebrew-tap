@@ -1,4 +1,4 @@
-# Ogni giorno: se IP-TRX-CTRL ha una versione nuova, aggiorna versione e impronte SHA256 del cask.
+# Ogni giorno: se IP-TRX-CTRL o YA-NEC hanno una versione nuova, aggiorna versione e impronte SHA256 del cask.
 name: Aggiorna i cask
 
 on:
@@ -36,4 +36,28 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "ip-trx-ctrl $new"
+          git push
+      - name: YA-NEC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git pull --ff-only || true
+          tag=$(gh api repos/ic8tem/YA-NEC/releases/latest --jq .tag_name)
+          new=${tag#v}
+          cur=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/ya-nec.rb)
+          echo "attuale $cur, ultima $new"
+          [ "$new" = "$cur" ] && exit 0
+          for a in apple-silicon intel; do
+            curl -fsSL -o "$a.dmg" "https://github.com/ic8tem/YA-NEC/releases/download/$tag/YA-NEC-$new-mac-$a.dmg"
+          done
+          arm=$(sha256sum apple-silicon.dmg | cut -d' ' -f1)
+          intel=$(sha256sum intel.dmg | cut -d' ' -f1)
+          sed -i -e "s/^  version \".*\"/  version \"$new\"/" \
+                 -e "s/^  sha256 arm:   \"[0-9a-f]*\",/  sha256 arm:   \"$arm\",/" \
+                 -e "s/^         intel: \"[0-9a-f]*\"/         intel: \"$intel\"/" Casks/ya-nec.rb
+          rm -f apple-silicon.dmg intel.dmg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "ya-nec $new"
           git push
