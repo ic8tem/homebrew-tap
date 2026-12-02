@@ -17,7 +17,7 @@ cask "ya-ms" do
 
   # YA-MS si aggiorna da solo da GitHub (pulsante Aggiornamenti e controllo automatico)
   auto_updates true
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "YA-MS.app", target: "YA-MS/YA-MS.app"
 
