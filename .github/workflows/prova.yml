@@ -22,8 +22,13 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/ic8tem/homebrew-tap"
           # dal 2026 Homebrew usa solo i tap di cui l'utente si fida
           brew trust --cask ic8tem/tap/ip-trx-ctrl
-      - name: Stile
-        run: brew style ic8tem/tap
+      - name: Stile (prima mostra cosa correggerebbe brew)
+        run: |
+          cp Casks/ip-trx-ctrl.rb /tmp/orig.rb
+          brew style --fix ic8tem/tap || true
+          diff -u /tmp/orig.rb Casks/ip-trx-ctrl.rb || true
+          cp /tmp/orig.rb Casks/ip-trx-ctrl.rb
+          brew style ic8tem/tap
       - name: Audit
         run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl
       - name: Installa e disinstalla

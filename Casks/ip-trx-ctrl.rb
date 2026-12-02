@@ -5,6 +5,13 @@ cask "ip-trx-ctrl" do
   sha256 arm:   "c81b5fc929f2f1eb9abb776130522373f539f2256b02b7ef94c57e9dc271a4cc",
          intel: "d828646ebed84774efb7be418ce1063e5682b76a2767f7de6748e46d532e7707"
 
+  on_arm do
+    depends_on :macos
+  end
+  on_intel do
+    depends_on macos: :big_sur
+  end
+
   url "https://github.com/ic8tem/IP-TRX-CTRL/releases/download/v#{version}/IP-TRX-CTRL-#{version}-osx-#{arch}.dmg"
   name "IP-TRX-CTRL"
   desc "Remote control of an amateur radio transceiver over the internet"
@@ -16,12 +23,6 @@ cask "ip-trx-ctrl" do
   end
 
   auto_updates true
-  on_arm do
-    depends_on :macos
-  end
-  on_intel do
-    depends_on macos: :big_sur
-  end
 
   app "IP-TRX-CTRL.app"
 
