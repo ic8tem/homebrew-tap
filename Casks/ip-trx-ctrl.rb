@@ -16,7 +16,12 @@ cask "ip-trx-ctrl" do
   end
 
   auto_updates true
-  depends_on :macos
+  on_arm do
+    depends_on :macos
+  end
+  on_intel do
+    depends_on macos: :big_sur
+  end
 
   app "IP-TRX-CTRL.app"
 
