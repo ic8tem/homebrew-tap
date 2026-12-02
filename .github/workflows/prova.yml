@@ -28,12 +28,13 @@ jobs:
           brew trust --cask ic8tem/tap/ya-nec
           brew trust --cask ic8tem/tap/ya-gt
           brew trust --cask ic8tem/tap/yaec
+          brew trust --cask ic8tem/tap/ya-ms
       # Su Apple Silicon brew style considera ridondante il requisito macOS dei Mac Intel (on_intel),
       # che invece l'audit dei Mac Intel richiede: lo stile vincola solo sui Mac Intel.
       - name: Stile
         run: brew style ic8tem/tap || [ "$(uname -m)" = arm64 ]
       - name: Audit
-        run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl ic8tem/tap/ya-nec ic8tem/tap/ya-gt ic8tem/tap/yaec
+        run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl ic8tem/tap/ya-nec ic8tem/tap/ya-gt ic8tem/tap/yaec ic8tem/tap/ya-ms
       - name: Installa e disinstalla
         run: |
           brew install --cask ic8tem/tap/ip-trx-ctrl
@@ -52,3 +53,6 @@ jobs:
           "$(brew --prefix)/bin/mono" --version | head -1
           test -d /Applications/Utilities/XQuartz.app
           brew uninstall --cask yaec
+          brew install --cask ic8tem/tap/ya-ms
+          test -x "/Applications/YA-MS/YA-MS.app/Contents/MacOS/YA-MS"
+          brew uninstall --cask ya-ms

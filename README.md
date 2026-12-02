@@ -87,3 +87,26 @@ YAEC updates itself; if it ever stops at startup it offers to send the author an
 Without Homebrew: `curl -fsSL https://raw.githubusercontent.com/ic8tem/YAEC/main/packaging/macos/install.sh | bash`.
 
 Disinstallazione · Uninstall: `brew uninstall --cask yaec` (`--zap` toglie anche impostazioni e dati · also removes settings and data).
+
+## YA-MS
+
+Efficienza degli sciami meteorici per il meteor scatter · Meteor shower efficiency for meteor scatter —
+[github.com/ic8tem/YA-MS](https://github.com/ic8tem/YA-MS)
+
+```sh
+brew tap ic8tem/tap
+brew trust --cask ic8tem/tap/ya-ms
+brew install --cask ic8tem/tap/ya-ms
+```
+
+Apple Silicon e Intel, macOS 11 o successivo · Apple Silicon and Intel, macOS 11 or later.
+
+🇮🇹 Si installa la cartella *YA-MS* in Applicazioni (YA-MS.app con accanto `data`). Il programma si aggiorna da solo;
+`brew upgrade --cask ya-ms` funziona lo stesso e il tap segue da solo ogni nuova versione. Se macOS blocca il primo
+avvio: *Impostazioni di Sistema › Privacy e sicurezza* › **Apri comunque**.
+
+🇬🇧 The *YA-MS* folder goes to Applications (YA-MS.app with `data` beside it). The program updates itself;
+`brew upgrade --cask ya-ms` works too and the tap follows every new release automatically. If macOS blocks the first
+launch: *System Settings › Privacy & Security* › **Open Anyway**.
+
+Disinstallazione · Uninstall: `brew uninstall --cask ya-ms` (`--zap` toglie anche impostazioni e dati · also removes settings and data).
