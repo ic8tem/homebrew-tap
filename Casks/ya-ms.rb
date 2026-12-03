@@ -1,9 +1,9 @@
 cask "ya-ms" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "1.8.30"
-  sha256 arm:   "d66379144ec74987af8e6d13d85065b8eacbadc968aa4fd8640e057a03ce2ccf",
-         intel: "dd9583fdb211180f07e70573de7ad33d8bdbbb5b857d4405b0cd51fcf3b0f6c3"
+  version "1.8.31"
+  sha256 arm:   "b24431b9aacd829769a7fa9ca13e02f5045def5dc30221f0d4c82cc499d77814",
+         intel: "c18ae4166c006049546ccc7c6fed33acff5d9bceadd48eb207a2149a63c92f99"
 
   url "https://github.com/ic8tem/YA-MS/releases/download/v#{version}/YA-MS-#{version}-mac-#{arch}-app.zip"
   name "YA-MS"
