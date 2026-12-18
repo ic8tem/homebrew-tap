@@ -1,9 +1,9 @@
 cask "ip-trx-ctrl" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.5.2"
-  sha256 arm:   "cbde99e002d6682bb8e7ce5d5c595e9b72f5ccac36d04cf932b1b9b983e8c50d",
-         intel: "cc858a7350cad324405ef551e4d40863014a81a0d09cfe116c36512496caaa25"
+  version "0.5.4"
+  sha256 arm:   "0dba6b8437926c7afbcf7fca1e52c2c6688216d0ff21079565fb71b4044595cd",
+         intel: "c1a57769153eba8abd864e5b2f3eb1dcd85762aca8610d77fc1d207412497615"
 
   on_arm do
     depends_on :macos
