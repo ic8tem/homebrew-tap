@@ -1,9 +1,9 @@
 cask "ya-nec" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "1.11.2"
-  sha256 arm:   "9e48e8dd37e63a05576d5c5b5b28713fae3f1da90de9b7501a9cd1bf2b3766a8",
-         intel: "9453ffcee17e0ff1cfbe5d310eaceed63cc6209f701ea13520561277dbb74e8f"
+  version "1.11.3"
+  sha256 arm:   "917269cfc58b4a7b2ecbe0ccfa551297e9d2de3f317739bc0d69d019413866ee",
+         intel: "0fc2ee2b4eda11cbbcdd1ddb17c092b5f03121f5265eccedda18a924af8cd09a"
 
   on_arm do
     depends_on :macos
