@@ -1,9 +1,9 @@
 cask "ya-prop" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "1.2.2"
-  sha256 arm:   "f1bd9def233da0b84aef95b5eb17f98d06a651362cefa6c2a43b9c536dcbcb54",
-         intel: "b80b97b836397216fe477d3ccccc14dbc7a5488bbca17b155150b29f748595fe"
+  version "1.2.3"
+  sha256 arm:   "13bae2c274a49aa9436b84e9a1441cd030912e98377be1a80758ad37bd98de16",
+         intel: "d014e3d0c450778726cc3938c9badbcda0218825d758d453058f3a87a776fadd"
 
   url "https://github.com/ic8tem/ya-prop/releases/download/v#{version}/YA-PROP-#{version}-mac-#{arch}-app.zip"
   name "YA-PROP"
