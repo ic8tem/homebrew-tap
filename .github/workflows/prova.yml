@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collega il tap a questa copia
+        id: collega
         run: |
           brew tap ic8tem/tap "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           rm -rf "$(brew --repository)/Library/Taps/ic8tem/homebrew-tap"
@@ -30,13 +31,16 @@ jobs:
           brew trust --cask ic8tem/tap/yaec
           brew trust --cask ic8tem/tap/ya-ms
           brew trust --cask ic8tem/tap/ya-prop
-      # Su Apple Silicon brew style considera ridondante il requisito macOS dei Mac Intel (on_intel),
-      # che invece l'audit dei Mac Intel richiede: lo stile vincola solo sui Mac Intel.
+      # Solo su Apple Silicon e senza bloccare: per i Mac Intel Homebrew non ha piu' gli strumenti dello stile gia' pronti (23/12/2026),
+      # e qui considera ridondante il requisito macOS dei Mac Intel (on_intel), che invece l'audit dei Mac Intel richiede.
       - name: Stile
-        run: brew style ic8tem/tap || [ "$(uname -m)" = arm64 ]
+        if: runner.arch == 'ARM64'
+        run: brew style ic8tem/tap || true
       - name: Audit
         run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl ic8tem/tap/ya-nec ic8tem/tap/ya-gt ic8tem/tap/yaec ic8tem/tap/ya-ms ic8tem/tap/ya-prop
+      # si prova anche se l'audit ha trovato un problema (per esempio una versione rimasta indietro): la prova resta comunque fallita
       - name: Installa e disinstalla
+        if: ${{ !cancelled() && steps.collega.outcome == 'success' }}
         run: |
           brew install --cask ic8tem/tap/ip-trx-ctrl
           test -x "/Applications/IP-TRX-CTRL.app/Contents/MacOS/IP-TRX-CTRL"
@@ -48,15 +52,16 @@ jobs:
           brew install --cask ic8tem/tap/ya-gt
           test -x "/Applications/YA-GT/YA-GT.app/Contents/MacOS/YA-GT"
           brew uninstall --cask ya-gt
-          brew install --cask ic8tem/tap/yaec
-          test -x "/Applications/YAEC.app/Contents/MacOS/YAEC"
-          test -f "/Applications/YAEC.app/Contents/Resources/YAEC.exe"
-          "$(brew --prefix)/bin/mono" --version | head -1
-          test -d /Applications/Utilities/XQuartz.app
-          brew uninstall --cask yaec
           brew install --cask ic8tem/tap/ya-ms
           test -x "/Applications/YA-MS/YA-MS.app/Contents/MacOS/YA-MS"
           brew uninstall --cask ya-ms
           brew install --cask ic8tem/tap/ya-prop
           test -x "/Applications/YA-PROP/YA-PROP.app/Contents/MacOS/YA-PROP"
           brew uninstall --cask ya-prop
+          # per ultimo: installa anche Mono e XQuartz
+          brew install --cask ic8tem/tap/yaec
+          test -x "/Applications/YAEC.app/Contents/MacOS/YAEC"
+          test -f "/Applications/YAEC.app/Contents/Resources/YAEC.exe"
+          "$(brew --prefix)/bin/mono" --version | head -1
+          test -d /Applications/Utilities/XQuartz.app
+          brew uninstall --cask yaec
