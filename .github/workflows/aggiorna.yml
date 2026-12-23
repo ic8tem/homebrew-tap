@@ -132,6 +132,8 @@ jobs:
           git commit -am "ya-ms $new"
           git push
       - name: YA-PROP
+        # anche se un programma prima di questo non ha ancora i pacchetti per Mac
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
