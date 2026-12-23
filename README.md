@@ -110,3 +110,26 @@ avvio: *Impostazioni di Sistema › Privacy e sicurezza* › **Apri comunque**.
 launch: *System Settings › Privacy & Security* › **Open Anyway**.
 
 Disinstallazione · Uninstall: `brew uninstall --cask ya-ms` (`--zap` toglie anche impostazioni e dati · also removes settings and data).
+
+## YA-PROP
+
+Mappe di propagazione HF dalla propria stazione, calcolate con VOACAP · HF propagation maps from your station, computed
+with VOACAP — [github.com/ic8tem/YA-PROP](https://github.com/ic8tem/YA-PROP)
+
+```sh
+brew tap ic8tem/tap
+brew trust --cask ic8tem/tap/ya-prop
+brew install --cask ic8tem/tap/ya-prop
+```
+
+Apple Silicon e Intel, macOS 14 Sonoma o successivo · Apple Silicon and Intel, macOS 14 Sonoma or later.
+
+🇮🇹 Si installa la cartella *YA-PROP* in Applicazioni (YA-PROP.app con accanto `YA-PROP.ini` e `Dati`). Non è notarizzato da
+Apple: al primo avvio *Impostazioni di Sistema › Privacy e sicurezza* › **Apri comunque**. Si aggiorna con
+`brew upgrade --cask ya-prop`; il tap segue da solo ogni nuova versione.
+
+🇬🇧 The *YA-PROP* folder goes to Applications (YA-PROP.app with `YA-PROP.ini` and `Dati` beside it). Not notarized by Apple:
+on first launch *System Settings › Privacy & Security* › **Open Anyway**. Update with `brew upgrade --cask ya-prop`;
+the tap follows every new release automatically.
+
+Disinstallazione · Uninstall: `brew uninstall --cask ya-prop` (`--zap` toglie anche impostazioni e dati · also removes settings and data).

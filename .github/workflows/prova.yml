@@ -29,12 +29,13 @@ jobs:
           brew trust --cask ic8tem/tap/ya-gt
           brew trust --cask ic8tem/tap/yaec
           brew trust --cask ic8tem/tap/ya-ms
+          brew trust --cask ic8tem/tap/ya-prop
       # Su Apple Silicon brew style considera ridondante il requisito macOS dei Mac Intel (on_intel),
       # che invece l'audit dei Mac Intel richiede: lo stile vincola solo sui Mac Intel.
       - name: Stile
         run: brew style ic8tem/tap || [ "$(uname -m)" = arm64 ]
       - name: Audit
-        run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl ic8tem/tap/ya-nec ic8tem/tap/ya-gt ic8tem/tap/yaec ic8tem/tap/ya-ms
+        run: brew audit --cask --strict --online ic8tem/tap/ip-trx-ctrl ic8tem/tap/ya-nec ic8tem/tap/ya-gt ic8tem/tap/yaec ic8tem/tap/ya-ms ic8tem/tap/ya-prop
       - name: Installa e disinstalla
         run: |
           brew install --cask ic8tem/tap/ip-trx-ctrl
@@ -56,3 +57,6 @@ jobs:
           brew install --cask ic8tem/tap/ya-ms
           test -x "/Applications/YA-MS/YA-MS.app/Contents/MacOS/YA-MS"
           brew uninstall --cask ya-ms
+          brew install --cask ic8tem/tap/ya-prop
+          test -x "/Applications/YA-PROP/YA-PROP.app/Contents/MacOS/YA-PROP"
+          brew uninstall --cask ya-prop
