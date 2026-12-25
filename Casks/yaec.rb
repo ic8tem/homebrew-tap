@@ -1,8 +1,8 @@
 cask "yaec" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "1.9.22"
-  sha256 "1fba801f46f45cd3ddef40e1c6f9e94ffe0c75eb21bbef2dc123dce0d2c87b6e"
+  version "1.9.23"
+  sha256 "24c483bd1df7f8aa727dd8faf542682ce3b63def064c80332195b576c627bf21"
 
   on_arm do
     depends_on :macos
