@@ -1,9 +1,9 @@
 cask "ya-gt" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "1.6.0"
-  sha256 arm:   "4c798fd39bf8d31c784f5f91dae973bc76e4eabce34d1cf15be7cec94aa8150e",
-         intel: "f26ad3504f2a0b7ae958caa6ff19a4b7dfc9bf8948b316e52564ca37c8a3cc35"
+  version "1.6.1"
+  sha256 arm:   "c4dbf806d2eba242b6346c9cb566a3ba07336d8a49bf93aa495a6ba5e9ac866c",
+         intel: "3414a8d39dca97bf6ec5ce5df0644e07045e4a3f2a9cf1692a45203521595963"
 
   url "https://github.com/ic8tem/ya-gt/releases/download/v#{version}/YA-GT-#{version}-mac-#{arch}-app.zip"
   name "YA-GT"
